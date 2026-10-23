@@ -72,13 +72,13 @@
             </a>
           </div>
           <button
-            [disabled]="busy" type="submit"
-            class="w-full text-white bg-blue-700 hover:bg-blue-600 focus:ring-slate-700 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
+            [disabled]="busy()"
+            type="submit"
+            class=  "disabled:bg-slate-300 w-full text-white bg-blue-700 hover:bg-blue-600 focus:ring-slate-700 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
           >
-            @if (!busy) {
+            @if (!busy()) {
               ورود
-            }
-            @else {
+            } @else {
               <div class="flex justify-center" role="status">
                 <svg
                   aria-hidden="true"
@@ -100,6 +100,11 @@
               </div>
             }
           </button>
+          @if (message() !== '') {
+            <div class="p-4 mb-4 text-sm text-red-600 rounded-lg text-center bg-red-100" role="alert">
+              {{ message() }}
+            </div>
+          }
         </form>
       </div>
     </div>

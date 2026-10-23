@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { SigninRequest } from '../model/signinRequest';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
@@ -6,6 +6,7 @@ import { AsyncPipe, CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { Result } from 'postcss';
 import { Observable } from 'rxjs';
+import { Auth } from '../service/auth';
 
 @Component({
   selector: 'app-signin',
@@ -14,11 +15,11 @@ import { Observable } from 'rxjs';
   styleUrl: './signin.css',
 })
 export class Signin {
-  http = inject(HttpClient);
+  auth = inject(Auth);
   router = inject(Router);
-  message = '';
+  message = signal ('');
   respanse$: Observable<any> | undefined;
-  busy = false;
+  busy = signal(false);
 
   signin: SigninRequest = {
     email: '',
@@ -26,20 +27,20 @@ export class Signin {
     keepMe: false
   };
   check() {
-    this.busy = true;
-    this.message = '';
-    this.http.post('https://localhost:7159/admins/signin', this.signin)
+    this.busy.set(true);
+    // this.message.set('');
+    this.auth.check(this.signin)
       .subscribe({
         next: (res) => {
-          this.busy = false;
+          this.busy.set(false);
           this.router.navigateByUrl('/admins');
         },
         error: (error: HttpErrorResponse) => {
+          this.busy.set(false);
           if (error.status === 0) {
-            this.message = 'لطفا ارتباط خود را با شبکه بررسی نمایید';
+            this.message.set ('لطفا ارتباط خود را با شبکه بررسی نمایید');
           } else if (error.status === 401) {
-            this.message = 'آدرس الکترونیک یا کلمه عبور صحیح نیست';
-            this.busy = false;
+            this.message.set('آدرس الکترونیک یا کلمه عبور صحیح نیست');
           }
         },
       });
