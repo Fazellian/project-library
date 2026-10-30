@@ -1,6 +1,7 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { initFlowbite } from 'flowbite';
+import { environment } from '../environments/environment';
 
 @Component({
   selector: 'app-root',
@@ -11,6 +12,8 @@ import { initFlowbite } from 'flowbite';
 export class App implements OnInit {
   ngOnInit(): void {
     initFlowbite();
+    console.log(environment.production);
+
   }
 
 }

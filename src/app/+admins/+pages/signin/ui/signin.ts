@@ -28,10 +28,16 @@ export class Signin {
   };
   check() {
     this.busy.set(true);
-    // this.message.set('');
     this.auth.check(this.signin)
       .subscribe({
         next: (res) => {
+          this.auth.accessToken=res.accessToken;
+          this.auth.refreshToken = res.refreshToken;
+          sessionStorage.setItem('accessToken',this.auth.accessToken)
+          if(this.signin.keepMe){
+            localStorage.setItem('accessToken',this.auth.accessToken)
+          }
+
           this.busy.set(false);
           this.router.navigateByUrl('/admins');
         },

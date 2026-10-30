@@ -1,0 +1,8 @@
+<p>books works!</p>
+
+@if(data$|async; as items){
+  @for (item of items; track $index) {
+    {{item | json}}
+    <br>
+  }
+}
