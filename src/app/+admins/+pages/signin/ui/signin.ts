@@ -43,7 +43,7 @@ export class Signin {
         },
         error: (error: HttpErrorResponse) => {
           this.busy.set(false);
-          if (error.status === 0) {
+          if (error.status == 0) {
             this.message.set ('لطفا ارتباط خود را با شبکه بررسی نمایید');
           } else if (error.status === 401) {
             this.message.set('آدرس الکترونیک یا کلمه عبور صحیح نیست');

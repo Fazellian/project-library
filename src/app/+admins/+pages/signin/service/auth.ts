@@ -4,6 +4,7 @@ import { Injectable, inject } from '@angular/core';
 import { SigninRequest } from '../model/signinRequest';
 import { environment } from '../../../../../environments/environment';
 import { SigninResponse } from '../model/signinResponse';
+import { WhoamiResponse } from '../model/whoAmIResponse';
 
 @Injectable({
   providedIn: 'root',
@@ -23,5 +24,8 @@ export class Auth {
   refreshToken = '';
   check(signin: SigninRequest) {
     return this.http.post<SigninResponse>(`${environment.backend}admins/signin`, signin);
+  }
+  Whoami(){
+    return this.http.get<WhoamiResponse>(`${environment.backend}admins/whoami`);
   }
 }

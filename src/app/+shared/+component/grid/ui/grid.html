@@ -1,0 +1,25 @@
+<div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
+
+  @if(columns && (data$() | async);as data){
+    <table class="w-full text-sm text-left rtl:text-right text-body">
+      <thead class="text-sm text-body bg-neutral-secondary-soft border-b rounded-base border-default">
+      <tr class="bg-neutral-primary border-b border-default">
+        @for (col of columns; track $index) {
+          <th class="px-6 py-4">{{col.title}}</th>
+        }
+        </tr>
+
+    </thead>
+    <tbody>
+      @for (item of data; track $index) {
+
+        <tr class="bg-neutral-primary border-b border-default">
+            @for (col of columns; track $index) {
+          <td class="px-6 py-4">{{item[col.field]}}</td>
+        }
+        </tr>
+      }
+    </tbody>
+  </table>
+}
+</div>

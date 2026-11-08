@@ -1,14 +1,12 @@
+import { BooksResponse } from './../models/booksResponse';
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { BooksResponse } from '../models/booksResponse';
 import { environment } from '../../../../../environments/environment';
+import { Crud } from '../../../../+shared/+Services/crud/crud';
 
 @Injectable({
   providedIn: 'root',
 })
-export class BooksService {
-    http=inject(HttpClient);
-  getList(){
-    return this.http.get<BooksResponse[]>(environment.backend+'books/list');
-  }
+export class BooksService extends Crud<BooksResponse> {
+  override prefix= 'books';
 }
